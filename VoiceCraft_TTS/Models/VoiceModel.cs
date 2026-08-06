@@ -8,6 +8,16 @@ namespace VoiceCraft_TTS.Models
         public string Gender { get; set; } = string.Empty;
         public string Source { get; set; } = "Windows Engine"; // "Windows Engine" hoặc "AI Neural Engine"
 
+        /// <summary>
+        /// Tên engine backend ("piper", "vieneu", "viettts", "edge"); rỗng với
+        /// giọng Windows. Cần thiết vì mỗi giọng chỉ chạy được trên đúng engine
+        /// của nó — gửi voice của Piper sang Edge là lỗi ngay.
+        /// </summary>
+        public string Engine { get; set; } = string.Empty;
+
+        /// <summary>Vùng miền (Bắc/Trung/Nam) nếu engine có cung cấp.</summary>
+        public string Region { get; set; } = string.Empty;
+
         public override string ToString()
         {
             return $"[{Source}] {Name}";

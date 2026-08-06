@@ -152,9 +152,20 @@
                             <RadioButton x:Name="RbWindowsEngine" Content="Windows Engine (Offline, 0-Latency)" 
                                          IsChecked="True" Foreground="#F8FAFC" FontSize="13" Margin="0,0,0,8"
                                          Checked="Engine_SelectionChanged"/>
-                            <RadioButton x:Name="RbAiEngine" Content="AI Neural Engine (Giọng Đọc Tự Nhiên)" 
+                            <RadioButton x:Name="RbAiEngine" Content="AI Neural Engine (Giọng Đọc Tự Nhiên)"
                                          Foreground="#F8FAFC" FontSize="13" Margin="0,0,0,4"
                                          Checked="Engine_SelectionChanged"/>
+
+                            <!-- Bộ chọn engine backend: chỉ có nghĩa khi dùng AI Neural,
+                                 nên tự ẩn/hiện theo RadioButton ở trên -->
+                            <StackPanel x:Name="PanelAiEngine" Visibility="Collapsed" Margin="18,8,0,0">
+                                <TextBlock Text="Engine AI:" FontSize="12" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="CboAiEngines" Height="32" FontSize="12"
+                                          Background="#0F172A" Foreground="#F8FAFC"
+                                          SelectionChanged="CboAiEngines_SelectionChanged"/>
+                                <TextBlock x:Name="TxtEngineHint" FontSize="11" Foreground="#FBBF24"
+                                           TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
 

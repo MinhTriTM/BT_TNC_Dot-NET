@@ -16,3 +16,15 @@ __pycache__/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Repo engine clone từ GitHub — tải lại bằng scripts/setup_engines.ps1,
+# không commit vào repo này để tránh nested git và phình dung lượng.
+AI_Backend/external/
+
+# Model TTS (.onnx ~63MB, checkpoint torch còn lớn hơn) — provision bằng script
+AI_Backend/models/
+
+# Output build/publish và file audio thử nghiệm
+publish/
+*.wav
+*.mp3

@@ -6,11 +6,22 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <AssemblyTitle>VoiceCraft TTS Studio</AssemblyTitle>
+    <Product>VoiceCraft TTS Studio</Product>
+    <Version>2.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.3.0" />
     <PackageReference Include="System.Speech" Version="10.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- AppSettings đọc file cạnh exe, nên phải copy sang thư mục output.
+         PreserveNewest: người dùng sửa port/engine trong bin sẽ không bị build đè. -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
