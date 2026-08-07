@@ -1,4 +1,4 @@
-# 📊 SLIDE THUYẾT TRÌNH BÀI TẬP NGHIÊN CỨU & PHÁT TRIỂN
+﻿# 📊 SLIDE THUYẾT TRÌNH BÀI TẬP NGHIÊN CỨU & PHÁT TRIỂN
 ## MÔN HỌC: LẬP TRÌNH .NET (C# WINDOWS FORMS)
 **CHỦ ĐỀ**: XÂY DỰNG ỨNG DỤNG AI TEXT-TO-SPEECH - VOICECRAFT STUDIO PRO  
 
@@ -29,13 +29,13 @@
 - **Xử lý đồ hoạ & Hệ thống**:
   - `System.Drawing.Drawing2D`: Dựng hiệu ứng Gradient, Anti-alias, Bo góc 16px.
   - `NativeMethods` (User32.dll): Làm Title bar tràn viền hiện đại.
-  - Đa ngôn ngữ (VI/EN) và 6 Theme màu thời gian thực.
+  - 6 Theme màu đổi tức thì; lớp từ điển đa ngôn ngữ VI/EN đã hiện thực, chưa gắn vào giao diện.
 
 ---
 
 ### 🎬 SLIDE 4: KIẾN TRÚC MÃ NGUỒN & HỆ THỐNG FORM
 - Dự án áp dụng mô hình phân tầng chặt chẽ (Hybrid C# - Python):
-  - **`Forms`**: `MainForm.cs` (Giao diện 3 cột) và `VoiceEditorForm.cs` (Form chỉnh sửa chuyên sâu, EQ, Voice Cloning).
+  - **`Forms`**: `MainForm.cs` (Giao diện 3 cột) và `VoiceEditorForm.cs` (Form phụ khai báo mục giọng đọc).
   - **`Models & Services`**: `TtsService.cs` (SAPI5) và `VieNeuTtsService.cs` (Python AI).
   - **`Helpers`**: `ThemeManager`, `LanguageManager`, `CustomVoiceManager`.
   - **`Controls`**: Kho 6 controls GDI+ tự code hoàn toàn.
@@ -73,7 +73,7 @@
 ---
 
 ### 🎬 SLIDE 8: CÔNG CỤ XỬ LÝ ÂM THANH - 10-BAND GRAPHIC EQ
-- Tính năng chuyên biệt nằm trong `VoiceEditorForm`:
+- Tính năng chuyên biệt nằm trên `MainForm`:
 - **`ModernEqualizerControl`**:
   - Cung cấp 10 dải tần độc lập (Từ 31Hz đến 16kHz).
   - Có thể Tăng/Giảm (Gain) trong khoảng ±12dB.
@@ -92,17 +92,17 @@
 
 ### 🎬 SLIDE 10: QUẢN LÝ 14 GIỌNG ĐỌC & EMOTION TAGS
 - **Kho dữ liệu 14 giọng 3 miền**: Trúc Ly, Phạm Tuyên, Minh Đức, Thái Sơn, Thùy Dung, Quang Sơn...
-- **Emotion Tags**: Cho phép chèn nhanh các nhãn cảm xúc vào TextBox:
+- **Emotion Tags**: Bấm nhãn để chèn nhanh chuỗi vào TextBox:
   - `[cười]` / `[thở dài]` / `[hắng giọng]` / `[thì thầm]`.
-- Giúp đoạn văn bản bớt "máy móc" và có hồn hệt như con người.
+- Hiện là nhãn tham khảo — engine chưa có bộ xử lý riêng cho các thẻ này.
 
 ---
 
-### 🎬 SLIDE 11: 6 THEMES & ĐA NGÔN NGỮ ĐỒNG BỘ
+### 🎬 SLIDE 11: 6 THEMES ĐỒNG BỘ
 - Quản lý đồng bộ bằng `ThemeManager` & `LanguageManager`:
   - 6 Chủ đề màu sắc (Cinematic Dark, Ocean Blue, Forest Green, Royal Purple, Sunset Orange, Midnight Red).
   - Các Component GDI+ tự động nhận sự kiện đổi Theme và vẽ lại (Invalidate) mượt mà, không giật lag.
-  - Cập nhật ngôn ngữ (Việt/Anh) tức thì không cần khởi động lại.
+  - `LanguageManager` giữ sẵn từ điển Việt/Anh cho bước mở rộng đa ngôn ngữ.
 
 ---
 

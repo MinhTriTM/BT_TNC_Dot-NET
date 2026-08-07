@@ -1,4 +1,4 @@
-# 🏗️ KIẾN TRÚC PHẦN MỀM VOICECRAFT STUDIO PRO
+﻿# 🏗️ KIẾN TRÚC PHẦN MỀM VOICECRAFT STUDIO PRO
 
 > Tài liệu kỹ thuật chi tiết mô tả kiến trúc, luồng xử lý và các design pattern trong phần mềm.
 
@@ -66,7 +66,7 @@ graph TD
 | Thành phần | File | Vai trò |
 |-----------|------|---------|
 | `MainForm` | `MainForm.cs` + `.Designer.cs` | Form chính 3 cột, borderless, custom title bar |
-| `VoiceEditorForm` | `Forms/VoiceEditorForm.cs` | Form phụ chỉnh sửa giọng đọc |
+| `VoiceEditorForm` | `Forms/VoiceEditorForm.cs` | Form phụ khai báo thông tin một mục giọng đọc tùy chỉnh |
 | Chip Buttons | Trong `MainForm.Designer.cs` | 5 nhóm nút bấm phân đoạn WinUI 3 |
 
 - **Layout 3 cột**: Left Sidebar (500px, Dock Left) → Center Editor (Fill) → Right History (241px, Dock Right)
@@ -77,7 +77,7 @@ graph TD
 | Control | Kế thừa | Dòng code | Chức năng |
 |---------|---------|-----------|-----------|
 | `ModernButton` | `Button` | 161 | Nút bấm bo góc, 3 trạng thái (Normal/Hover/Click) |
-| `ModernEqualizerControl` | `UserControl` | 127 | 10-band EQ (31Hz-16kHz), cần gạt ±12dB |
+| `ModernEqualizerControl` | `UserControl` | 127 | Giao diện 10-band EQ (31Hz-16kHz), cần gạt ±12dB |
 | `ModernTrackBar` | `Control` | 233 | Thanh trượt, progress fill, thumb zoom on hover |
 | `RoundedPanel` | `Panel` | 124 | Panel bo góc, gradient fill, border tùy chỉnh |
 | `WaveformVisualizer` | `Control` | 112 | Phổ sóng âm 24 thanh, animation 20 FPS |
@@ -92,7 +92,7 @@ Tất cả sử dụng `System.Drawing.Drawing2D`, category `"Cinematic UI"`, v�
 
 ### 2.4. Helper Layer — Tiện Ích Hỗ Trợ
 - **ThemeManager**: Singleton quản lý 6 bảng màu `ThemePalette`, áp dụng đồng bộ lên toàn bộ controls
-- **LanguageManager**: Chuyển đổi ngôn ngữ VI/EN cho tất cả nhãn giao diện
+- **LanguageManager**: Từ điển VI/EN cho nhãn giao diện — đã hiện thực, chưa được gọi từ form nào
 - **NativeMethods**: P/Invoke `SendMessage(WM_NCLBUTTONDOWN)` + `ReleaseCapture()` cho kéo Form borderless
 
 ### 2.5. Model Layer — Mô Hình Dữ Liệu
@@ -191,12 +191,12 @@ BT_TNC_Dot-NET/
 │   ├── RoundedPanel.cs          # Panel bo góc gradient
 │   └── WaveformVisualizer.cs    # Phổ sóng âm animation
 ├── Forms/                       # Forms phụ
-│   ├── VoiceEditorForm.cs       # Form chỉnh sửa giọng
+│   ├── VoiceEditorForm.cs       # Form khai báo mục giọng đọc
 │   └── VoiceEditorForm.Designer.cs
 ├── Helpers/                     # Tiện ích hỗ trợ
 │   ├── CustomVoiceManager.cs    # Quản lý giọng tùy chỉnh
 │   ├── FileHelper.cs            # Đọc/ghi file văn bản
-│   ├── LanguageManager.cs       # Đa ngôn ngữ VI/EN
+│   ├── LanguageManager.cs       # Từ điển VI/EN (chưa gắn vào UI)
 │   ├── NativeMethods.cs         # P/Invoke Win32 API
 │   └── ThemeManager.cs          # 6 bảng màu theme
 ├── Models/                      # Mô hình dữ liệu

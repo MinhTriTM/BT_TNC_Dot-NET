@@ -1,4 +1,4 @@
-# 🎙️ VOICECRAFT STUDIO PRO — AI Text-To-Speech & Audio Engineering
+﻿# 🎙️ VOICECRAFT STUDIO PRO — AI Text-To-Speech & Audio Engineering
 
 ![.NET Framework](https://img.shields.io/badge/.NET_Framework-4.8-512BD4?style=for-the-badge&logo=dotnet)
 ![C#](https://img.shields.io/badge/C%23-WinForms-239120?style=for-the-badge&logo=csharp)
@@ -11,16 +11,16 @@
 
 ## ✨ TÍNH NĂNG NỔI BẬT
 
-- 🎙️ **14 giọng đọc AI** đa vùng miền Bắc/Trung/Nam + 4 phong cách đọc
+- 🎙️ **Giọng đọc**: 14 giọng preset VieNeu-TTS (Bắc/Trung/Nam, 4 phong cách) qua backend Python + liệt kê động các giọng SAPI5 cài trên máy
 - 🔧 **Dual Engine**: Windows SAPI5 (0-latency) + VieNeu AI (48kHz chất lượng cao)
-- 🎛️ **10-Band Graphic Equalizer**: 31Hz — 16kHz, gain ±12dB
+- 🎛️ **10-Band Graphic Equalizer (giao diện)**: 31Hz — 16kHz, gain ±12dB — control GDI+ kéo được, phần xử lý DSP áp gain lên tín hiệu là hướng phát triển
 - 🧬 **Voice Cloning**: Nhân bản giọng đọc từ file audio mẫu ngắn
-- 🎨 **6 Themes**: Cinematic Dark, Ocean Blue, Forest Green, Royal Purple, Sunset Orange, Midnight Red
-- 🌐 **Đa ngôn ngữ**: Tiếng Việt / English
+- 🎨 **6 Themes**: WinUI 3 Fluent Mica, Cinematic Midnight, Cyberpunk Neon, Emerald Studio, Nordic Light, Sunset Crimson
+- 🌐 **Đa ngôn ngữ**: lớp LanguageManager (VI/EN) — đã hiện thực, chưa gắn vào giao diện
 - 📥 **Drag & Drop**: Kéo thả file .txt/.wav/.mp3
-- 😄 **Emotion Tags**: [cười], [thở dài], [hắng giọng], [thì thầm]
-- 💾 **Xuất WAV**: 48kHz/16-bit chất lượng phòng thu
-- 🎹 **Segmented Chip Buttons**: WinUI 3 style — Engine, Sắc độ, Trường độ, Cao giọng, Phong cách
+- 😄 **Emotion Tags**: gợi ý chèn [cười], [thở dài], [hắng giọng], [thì thầm] vào văn bản — hiện là nhãn tham khảo, chưa có bộ xử lý tag khi đọc
+- 💾 **Xuất WAV**: engine VieNeu-TTS xuất 48kHz/16-bit; engine SAPI5 xuất theo định dạng mặc định của giọng đọc
+- 🎹 **Segmented Chip Buttons**: WinUI 3 style — Engine, Sắc độ, Trường độ, Cao giọng, Phong cách (chip Sắc độ và Phong cách hiện mới ghi nhận lựa chọn trên giao diện)
 
 ---
 
@@ -30,7 +30,7 @@
 BT_TNC_Dot-NET/
 ├── Controls/                     # 5 Custom Controls GDI+
 │   ├── ModernButton.cs           #   Nút bấm bo góc 3 trạng thái
-│   ├── ModernEqualizerControl.cs #   10-Band Graphic Equalizer
+│   ├── ModernEqualizerControl.cs #   10-Band Graphic Equalizer (giao diện)
 │   ├── ModernTrackBar.cs         #   Thanh trượt tiến trình
 │   ├── RoundedPanel.cs           #   Panel bo góc gradient
 │   └── WaveformVisualizer.cs     #   Phổ sóng animation 24 thanh
@@ -38,7 +38,7 @@ BT_TNC_Dot-NET/
 │   └── VoiceEditorForm.cs        #   Chỉnh sửa giọng đọc
 ├── Helpers/                      # 5 lớp tiện ích
 │   ├── ThemeManager.cs           #   6 bảng màu theme
-│   ├── LanguageManager.cs        #   Đa ngôn ngữ VI/EN
+│   ├── LanguageManager.cs        #   Từ điển VI/EN (chưa gắn UI)
 │   ├── FileHelper.cs             #   Đọc/ghi file UTF-8
 │   ├── CustomVoiceManager.cs     #   Quản lý giọng tùy chỉnh
 │   └── NativeMethods.cs          #   P/Invoke Win32
@@ -132,7 +132,7 @@ uv sync
 | Biên dịch | ✅ Build Succeeded (0 Error, 0 Warning) |
 | Tổng dòng code C# | ~3,500+ dòng |
 | Custom Controls | 5 controls GDI+ |
-| Giọng AI | 14 giọng đa vùng miền |
+| Giọng đọc | 14 giọng VieNeu-TTS 3 miền + SAPI5 liệt kê động theo máy |
 | Themes | 6 bảng màu chuyên nghiệp |
 | Phiên bản | 2.0.0.0 |
 

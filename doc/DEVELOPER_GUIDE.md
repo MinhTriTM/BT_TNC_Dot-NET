@@ -1,4 +1,4 @@
-# 💻 HƯỚNG DẪN PHÁT TRIỂN — DEVELOPER GUIDE
+﻿# 💻 HƯỚNG DẪN PHÁT TRIỂN — DEVELOPER GUIDE
 
 > Tài liệu kỹ thuật dành cho lập trình viên muốn mở rộng, bảo trì hoặc đóng góp vào dự án VoiceCraft Studio Pro.
 
@@ -52,10 +52,10 @@ BT_TNC_Dot-NET/
 │   ├── RoundedPanel.cs           #   Panel bo góc gradient
 │   └── WaveformVisualizer.cs     #   Phổ sóng animation 24 thanh
 ├── Forms/                        # Form phụ
-│   └── VoiceEditorForm.cs        #   Chỉnh sửa giọng đọc
+│   └── VoiceEditorForm.cs        #   Khai báo mục giọng đọc
 ├── Helpers/                      # 5 lớp tiện ích
 │   ├── ThemeManager.cs           #   6 bảng màu theme
-│   ├── LanguageManager.cs        #   Đa ngôn ngữ VI/EN
+│   ├── LanguageManager.cs        #   Từ điển VI/EN (chưa gắn vào UI)
 │   ├── FileHelper.cs             #   Đọc/ghi file UTF-8
 │   ├── CustomVoiceManager.cs     #   Quản lý giọng tùy chỉnh
 │   └── NativeMethods.cs          #   P/Invoke Win32

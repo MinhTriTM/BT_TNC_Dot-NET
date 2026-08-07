@@ -1,4 +1,4 @@
-# 📘 TÀI LIỆU HƯỚNG DẪN PHÁT TRIỂN (DEVELOPER GUIDE)
+﻿# 📘 TÀI LIỆU HƯỚNG DẪN PHÁT TRIỂN (DEVELOPER GUIDE)
 ## DỰ ÁN: VOICECRAFT STUDIO PRO (AI TEXT-TO-SPEECH)
 **NỀN TẢNG**: C# WINDOWS FORMS (.NET 4.8) & PYTHON BACKEND
 
@@ -14,7 +14,7 @@ Mục tiêu chính là thoát ly giao diện chuẩn thô cứng của Windows F
 1. Kiến trúc C# gọi Process ngầm Python `VieneuTtsService` xử lý mô hình Deep Learning 48kHz.
 2. Form chính phân tách 3 khu vực Layout linh hoạt, hỗ trợ 6 bảng màu (Themes) và 2 Ngôn ngữ (VI/EN).
 3. Hệ thống Custom Controls chuyên biệt: WinUI Chip Buttons, 10-band Graphic EQ, Waveform Animation.
-4. Xử lý Voice Cloning (Nhân bản giọng nói) trong Sub-Form `VoiceEditorForm`.
+4. Xử lý Voice Cloning (Nhân bản giọng nói) ở `MainForm`, truyền tệp mẫu xuống `vieneu_bridge.py` qua `--clone-audio`.
 
 ---
 
@@ -27,7 +27,7 @@ Dự án được cấu trúc rõ ràng:
 - `Helpers/`: Các lớp tiện ích hệ thống như tĩnh `ThemeManager`, `LanguageManager`, `FileHelper` và tĩnh đa nền `NativeMethods` (P/Invoke User32).
 - `Forms/`: 
   - `MainForm` (Bảng điều khiển chính, borderless title bar).
-  - `VoiceEditorForm` (Chuyên biệt cho Equalizer và tính năng Voice Cloning).
+  - `VoiceEditorForm` (Form phụ khai báo thông tin một mục giọng đọc tùy chỉnh).
 - `Controls/`: Bộ mã nguồn GDI+ tự họa của nhóm.
 
 ### 2.2. Quy Tắc WinForms Designer (First Class Form Rule)
@@ -71,7 +71,7 @@ Khi lập trình `Custom Controls`, phải luôn đảm bảo quy tắc:
 
 ## CHƯƠNG 5. MỞ RỘNG TÍNH NĂNG ÂM THANH (GRAPHIC EQUALIZER)
 
-Trong `VoiceEditorForm`, có một lớp `ModernEqualizerControl`.
+Trên `MainForm`, có một lớp `ModernEqualizerControl` (phần giao diện).
 - **Thiết kế**: Bao gồm 10 Slider dọc (hoặc TrackBar dọc) ứng với dải tần chuẩn ISO (31Hz, 62Hz, 125Hz, 250Hz, 500Hz, 1kHz, 2kHz, 4kHz, 8kHz, 16kHz).
 - **Phát triển Event `GainChanged`**:
   ```csharp

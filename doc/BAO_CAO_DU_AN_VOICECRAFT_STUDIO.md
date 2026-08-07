@@ -1,10 +1,10 @@
-# 🎓 BÁO CÁO NGHIÊN CỨU & PHÁT TRIỂN DỰ ÁN (R&D REPORT)
+﻿# 🎓 BÁO CÁO NGHIÊN CỨU & PHÁT TRIỂN DỰ ÁN (R&D REPORT)
 ## 🎙️ THIẾT KẾ & PHÁT TRIỂN ỨNG DỤNG TỔNG HỢP GIỌNG NÓI AI NÂNG CAO
 ### **VOICECRAFT STUDIO PRO - AI TEXT-TO-SPEECH SUITE**
 
 ---
 
-> **Tên ứng dụng**: VoiceCraft Studio Pro (TTS_Windows_App)  
+> **Tên ứng dụng**: VoiceCraft Studio Pro (BT_TNC_Dot-NET)  
 > **Nền tảng phát triển**: Windows Desktop (.NET Framework 4.8 C# + Python 3.10+ VieNeu-TTS AI Engine)  
 > **Lĩnh vực nghiên cứu**: Trí Tuệ Nhân Tạo (AI), Tổng Hợp Giọng Nói Tiếng Việt (Speech Synthesis), Thiết Kế Giao Diện Tương Tác Cao Cấp (Modern UI/UX).  
 > **Thời gian thực hiện**: 2026  
@@ -37,7 +37,7 @@ Dự án **VoiceCraft Studio Pro** được nghiên cứu và xây dựng nhằm
 1. **Tích hợp Mô Hình AI Local Offline 48kHz (VieNeu-TTS)**: Cho phép chuyển đổi văn bản thành giọng nói tiếng Việt có cảm xúc, tự nhiên chuẩn 3 miền (Bắc - Trung - Nam) hoàn toàn offline.
 2. **Xây dựng Giao Diện Cinematic Modern UI**: Áp dụng phong cách thiết kế card bo góc, tông màu tối điện ảnh, mượt mà và trực quan. Ứng dụng trải nghiệm UI/UX từ WinUI 3 vào C# WinForms.
 3. **Phát triển Kiến Trúc Đa Theme & Đa Ngôn Ngữ**: Hỗ trợ 6 bộ chủ đề màu sắc và chuyển đổi giao diện tức thì giữa Tiếng Việt 🇻🇳 và English 🇬🇧.
-4. **Hệ Thống Tùy Chỉnh Âm Thanh Nâng Cao**: Cho phép điều chỉnh Equalizer (EQ) 10-band độc lập, tùy biến thanh quản chuyên sâu và hỗ trợ cả công nghệ Voice Cloning nhân bản giọng nói.
+4. **Hệ Thống Tùy Chỉnh Âm Thanh**: Thanh trượt tốc độ/âm lượng/cao độ tác động trực tiếp lên giọng đọc, giao diện Equalizer 10-band, và tính năng Voice Cloning nhân bản giọng nói từ tệp mẫu.
 
 ---
 
@@ -71,9 +71,9 @@ Dự án **VoiceCraft Studio Pro** được nghiên cứu và xây dựng nhằm
 
 ### 2.1 Tầng Giao Diện & Điều Huấn (C# Frontend Layer)
 - **MainForm.cs / Designer**: Quản lý layout 3 cột dạng Card (Left Sidebar 500px, Center Editor Fill, Right History 241px). Custom Title bar bằng `NativeMethods` P/Invoke.
-- **VoiceEditorForm.cs**: Form thứ hai chuyên đảm nhiệm chức năng chỉnh sửa chuyên sâu và cấu hình Equalizer, nhân bản giọng nói.
+- **VoiceEditorForm.cs**: Form phụ để khai báo thông tin một mục giọng đọc tùy chỉnh (tên hiển thị, ID, giới tính, độ tuổi, persona, vùng miền).
 - **ThemeManager.cs**: Quản lý 6 bảng màu (Cinematic Dark, Ocean Blue, Forest Green, Royal Purple, Sunset Orange, Midnight Red).
-- **LanguageManager.cs**: Hệ thống Localization VI/EN đồng bộ hóa.
+- **LanguageManager.cs**: Lớp từ điển Localization VI/EN — đã hiện thực nhưng chưa được gọi từ giao diện.
 
 ### 2.2 Tầng Dịch Vụ Core (C# Service Layer)
 - **VieNeuTtsService.cs**:
@@ -98,7 +98,7 @@ Dự án phát triển một bộ thư viện Custom Controls viết hoàn toàn
 | **ModernButton** | Thừa kế `Control`, tự vẽ trạng thái Normal, Hover và Click. | Phản hồi tương tác chuột cực kỳ mượt mà, hiệu ứng màu mượt không nhấp nháy. |
 | **ModernTrackBar** | Thừa kế `Control`, tự vẽ dải ray, dải tiến trình và con trượt. | Hiển thị dải màu `ProgressColor` linh hoạt theo từng Theme, thanh thumb zoom khi hover. |
 | **Segmented Chip Buttons** | Hệ thống nút chọn lấy cảm hứng từ WinUI 3. | Thay thế hoàn toàn `ComboBox` truyền thống, giúp người dùng chọn nhanh cấu hình (Trường độ, Cao giọng) chỉ bằng 1 cú click. |
-| **ModernEqualizerControl** | Bộ lọc đồ họa âm thanh (Graphic EQ) 10-band. | Cung cấp 10 dải tần độc lập (31Hz đến 16kHz) với độ biến thiên ±12dB, tinh chỉnh màu sắc real-time. |
+| **ModernEqualizerControl** | Giao diện Graphic EQ 10-band tự vẽ bằng GDI+. | 10 cần gạt (31Hz đến 16kHz), biên độ ±12dB, phát sự kiện `GainChanged` khi kéo. |
 | **WaveformVisualizer** | Component đồ thị âm thanh. | Hiển thị 24 thanh animation sóng âm render động ở 20FPS khi đang tổng hợp giọng nói. |
 
 ### 3.2 Segmented Chip Buttons — Đột Phá Thay Thế ComboBox
@@ -121,9 +121,9 @@ Một trong những nâng cấp trọng điểm nhất: **loại bỏ hoàn toà
 ### 3.3 Cấu Trúc Thư Mục Mã Nguồn
 
 ```
-TTS_Windows_App/
+BT_TNC_Dot-NET/
 ├── Controls/          # 5 Custom Controls GDI+
-├── Forms/             # VoiceEditorForm (Form phụ)
+├── Forms/             # VoiceEditorForm (Form phụ khai báo giọng)
 ├── Helpers/           # ThemeManager, LanguageManager, FileHelper, NativeMethods
 ├── Models/            # VoiceItem, HistoryRecord
 ├── Services/          # TtsService (SAPI5), VieNeuTtsService (AI)
@@ -134,7 +134,7 @@ TTS_Windows_App/
 ├── MainForm.Designer.cs  # Layout Designer (2,154 dòng)
 ├── Program.cs         # Entry point
 ├── App.config         # Cấu hình ứng dụng
-└── TTS_Windows_App.csproj  # Project file .NET 4.8
+└── BT_TNC_Dot-NET.csproj  # Project file .NET 4.8
 ```
 
 ---
@@ -150,13 +150,13 @@ TTS_Windows_App/
 ### 4.2 🧬 Voice Cloning (Nhân Bản Giọng Nói)
 Đây là một trong những tính năng cao cấp nhất của dự án. 
 - Hệ thống cho phép người dùng nạp vào một file mẫu âm thanh ngắn (chỉ cần vài giây nói rõ ràng).
-- Bộ xử lý `VoiceEditorForm` kết hợp mô hình AI sẽ trích xuất vector đặc trưng (speaker embedding) và tái tạo lại chính xác âm sắc, cường độ của giọng nói đó để đọc các văn bản mới.
+- Ở màn hình chính, người dùng chọn một tệp âm thanh mẫu và bật ô "Nhân bản giọng nói"; đường dẫn tệp được truyền xuống `vieneu_bridge.py` qua tham số `--clone-audio`, engine VieNeu-TTS sẽ trích đặc trưng giọng từ tệp mẫu để đọc văn bản mới.
 
 ### 4.3 🎛️ 10-Band Graphic Equalizer
-Tích hợp thẳng bộ chỉnh âm thanh `ModernEqualizerControl` vào `VoiceEditorForm`. Người dùng có thể cắt hoặc tăng cường các dải tần bass (31-250Hz), mid (500-2KHz), và treble (4K-16KHz) để có được âm sắc (Tone) giọng đọc hoàn hảo nhất trước khi xuất file.
+Bộ chỉnh âm `ModernEqualizerControl` được đặt ngay trên `MainForm`. Giao diện 10 dải tần bass (31-250Hz), mid (500-2KHz), treble (4K-16KHz) đã kéo được và lưu giá trị gain; phần xử lý DSP để áp gain lên tín hiệu trước khi phát/xuất file là hướng phát triển tiếp theo.
 
 ### 4.4 🏷️ Thẻ Biểu Cảm Chèn Nhanh (Emotion Expression Tags)
-- Tích hợp các thẻ biểu cảm trực tiếp vào text như `[cười]`, `[thở dài]`, `[hắng giọng]`, `[thì thầm]`... giúp bài đọc trở nên cực kỳ sinh động và có hồn.
+- Bốn nhãn `[cười]`, `[thở dài]`, `[hắng giọng]`, `[thì thầm]` đặt dưới ô soạn thảo; bấm vào nhãn sẽ chèn chuỗi tương ứng vào vị trí con trỏ. Việc cho engine hiểu và diễn đạt các thẻ này là hướng phát triển tiếp theo.
 
 ---
 
@@ -180,14 +180,14 @@ Tích hợp thẳng bộ chỉnh âm thanh `ModernEqualizerControl` vào `VoiceE
 Dự án **VoiceCraft Studio Pro** đã hoàn thành xuất sắc các mục tiêu:
 - Tích hợp thành công mô hình AI 48kHz, kết hợp tính năng đột phá Voice Cloning.
 - Sở hữu giao diện hiện đại với 6 Themes, bố cục Layout 3 cột tinh tế.
-- Đặc biệt, hệ thống UI đột phá với Chip Buttons WinUI 3, 10-band Equalizer và Waveform Animation mang đến trải nghiệm phần mềm Desktop đẳng cấp nhất, không hề kém cạnh các ứng dụng viết bằng WPF/UWP.
+- Về giao diện, các control tự vẽ bằng GDI+ (Chip Buttons theo phong cách WinUI 3, Equalizer 10-band, Waveform Animation) cho thấy WinForms vẫn đủ sức dựng một giao diện hiện đại.
 
 ### 6.2 Hướng Phát Triển Sau Đề Tài
 1. **Phân Đoạn Kịch Bản Đa Giọng (Multi-Voice Dialogue Script)**: Gán từng đoạn hội thoại cho các nhân vật AI khác nhau.
-2. **Audio Post-Processing VST**: Mở rộng module VST Plugin vào Equalizer để bổ sung Reverb/Delay chuyên nghiệp.
+2. **Audio Post-Processing**: Đưa mảng `Gains` của Equalizer vào một pipeline xử lý tín hiệu (ví dụ NAudio `ISampleProvider`) để mức gain thực sự tác động lên âm thanh, sau đó mở rộng thêm Reverb/Delay.
 3. **Phân Tích Cảm Xúc Tự Động (Auto Emotion Detection)**: AI tự động phân tích câu văn để thêm các thẻ `[cười]`, `[thở dài]` một cách ngữ cảnh.
 
 ---
 **BÁO CÁO KẾT THÚC**  
 *Ứng dụng đã được đóng gói thành công tại file thực thi:*  
-`D:\Download\.Net\Bài Tự Nghiên Cứu\TTS_Windows_App\bin\Debug\TTS_Windows_App.exe`
+`D:\Download\.Net\Bài Tự Nghiên Cứu\BT_TNC_Dot-NET\bin\Debug\BT_TNC_Dot-NET.exe`

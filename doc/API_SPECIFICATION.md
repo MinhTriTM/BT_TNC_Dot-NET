@@ -1,4 +1,4 @@
-# 🔌 TÀI LIỆU API & DỊCH VỤ — API SPECIFICATION
+﻿# 🔌 TÀI LIỆU API & DỊCH VỤ — API SPECIFICATION
 
 > Mô tả chi tiết toàn bộ giao diện lập trình công khai (public API) của dự án VoiceCraft Studio Pro.
 
@@ -118,7 +118,7 @@ Quản lý 6 bảng màu giao diện. Áp dụng theme đồng bộ lên tất c
 
 ### 3.2. CLASS `LanguageManager`
 
-Chuyển đổi ngôn ngữ giao diện VI/EN bằng dictionary key-value.
+Từ điển key-value cho ngôn ngữ giao diện VI/EN. Lớp đã hiện thực nhưng chưa có form nào gọi `ApplyLanguage()`.
 
 | Phương thức | Tham số | Mô tả |
 |------------|---------|-------|
@@ -170,7 +170,7 @@ static extern bool ReleaseCapture();
 
 | Thuộc tính / Sự kiện | Kiểu | Mô tả |
 |----------------------|------|-------|
-| `Gains` | `float[]` (10 phần tử) | Mảng gain 10 dải: -12.0f đến +12.0f dB |
+| `Gains` | `float[]` (10 phần tử) | Mảng gain 10 dải: -12.0f đến +12.0f dB. Hiện chỉ dùng để vẽ giao diện — chưa có khâu áp gain lên tín hiệu âm thanh |
 | `GainChanged` | `event EventHandler` | Kích hoạt khi người dùng kéo bất kỳ cần gạt nào |
 
 **10 dải tần số**: 31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000 Hz

@@ -1,4 +1,4 @@
-# 📊 SLIDE THUYẾT TRÌNH — VOICECRAFT STUDIO PRO
+﻿# 📊 SLIDE THUYẾT TRÌNH — VOICECRAFT STUDIO PRO
 
 > Nội dung 15 slides phục vụ báo cáo thuyết trình dự án. Mỗi slide gồm tiêu đề, nội dung chính và ghi chú cho người trình bày.
 
@@ -138,22 +138,22 @@ Thay thế hoàn toàn ComboBox truyền thống bằng dải nút bấm 1-Click
 
 ---
 
-## 🎬 SLIDE 11: 6 THEMES + ĐA NGÔN NGỮ
+## 🎬 SLIDE 11: 6 THEMES
 
 **6 Bảng màu giao diện:**
 🌑 Cinematic Dark | 🌊 Ocean Blue | 🌲 Forest Green | 👑 Royal Purple | 🌅 Sunset Orange | 🌙 Midnight Red
 
-**Đa ngôn ngữ:**
+**Chuẩn bị đa ngôn ngữ:**
 - 🇻🇳 Tiếng Việt (mặc định)
 - 🇬🇧 English
 
-Chuyển đổi real-time, không cần khởi động lại ứng dụng.
+Lớp `LanguageManager` đã có từ điển VI/EN, chưa gắn vào giao diện. Riêng 6 theme màu đổi tức thì, không cần khởi động lại.
 
 ---
 
 ## 🎬 SLIDE 12: EMOTION TAGS & DRAG-DROP
 
-**Thẻ biểu cảm chèn nhanh:**
+**Thẻ biểu cảm chèn nhanh (chèn chuỗi vào văn bản, engine chưa xử lý riêng):**
 😄 [cười] | 😮‍💨 [thở dài] | 😤 [hắng giọng] | 🤫 [thì thầm]
 
 **Kéo thả file:**
@@ -166,7 +166,7 @@ Chuyển đổi real-time, không cần khởi động lại ứng dụng.
 ## 🎬 SLIDE 13: XUẤT WAV & LỊCH SỬ ĐỌC
 
 **Xuất file âm thanh:**
-- Định dạng: WAV (48kHz/16-bit)
+- Định dạng: WAV 48kHz/16-bit với engine VieNeu-TTS; với SAPI5 là định dạng mặc định của giọng đọc
 - Hỗ trợ cả 2 engine (SAPI5 + VieNeu)
 - Lưu bằng SaveFileDialog tiêu chuẩn
 
